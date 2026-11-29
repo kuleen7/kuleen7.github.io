@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kuleen Mani Tripathi — Software Engineer</title>
+  <meta name="description" content="Kuleen Mani Tripathi — software engineer across backend, AI/ML and DevOps. Final-year CS at IIIT Delhi, open to Summer/Winter 2027 SDE internships.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2eee4">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11100d">
+  <meta property="og:title" content="Kuleen Mani Tripathi — Software Engineer">
+  <meta property="og:description" content="Services, models, and the pipelines that ship them. Backend, AI/ML and DevOps. IIIT Delhi '27.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Kuleen Mani Tripathi","jobTitle":"Software Engineer","alumniOf":"IIIT Delhi","address":{"@type":"PostalAddress","addressLocality":"New Delhi","addressCountry":"IN"},"sameAs":["https://github.com/kuleen7","https://www.linkedin.com/in/kuleen-mani-tripathi-368b37293/"]}
+  </script>
+  <script>
+    // Resolve theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar" id="bar">
+    <div class="bar__in">
+      <a class="bar__name" href="#top" id="navName"></a>
+      <nav class="bar__links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="bar__tools">
+        <button class="txt-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><span id="themeLabel">Dark</span></button>
+        <button class="txt-btn bar__menu" id="burger" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero__meta mono" data-e style="--d:0ms;--dy:0px">
+          <p id="metaTag"></p>
+          <p id="metaLoc"></p>
+          <p class="hero__status"><span class="dot" aria-hidden="true"></span><span id="statusText"></span></p>
+        </div>
+        <h1 class="hero__title" id="heroTitle" data-e style="--d:90ms;--dy:22px"></h1>
+        <div class="hero__foot">
+          <p class="hero__sub" id="heroSub" data-e style="--d:260ms;--dy:10px"></p>
+          <p class="hero__actions" data-e style="--d:340ms;--dy:8px">
+            <a class="btn btn--solid" href="#work">See the work <span aria-hidden="true">↓</span></a>
+            <a class="btn" id="heroMail">Email</a>
+            <a class="btn" id="heroGithub" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="numbers" aria-label="Results">
+      <h2 class="sec__label mono">Results</h2>
+      <div class="sec__body reveal"><div class="stats" id="stats"></div></div>
+    </section>
+
+    <section class="sec wrap" id="about">
+      <h2 class="sec__label mono">About</h2>
+      <div class="sec__body reveal"><div class="about" id="aboutText"></div></div>
+    </section>
+
+    <section class="sec wrap" id="experience">
+      <h2 class="sec__label mono">Experience</h2>
+      <div class="sec__body reveal"><ol class="ledger" id="timeline"></ol></div>
+    </section>
+
+    <section class="sec wrap" id="work">
+      <h2 class="sec__label mono">Selected work</h2>
+      <div class="sec__body reveal">
+        <div class="filters mono" id="filters" role="tablist" aria-label="Filter projects"></div>
+        <div class="index" id="projectGrid"></div>
+
+        <figure class="sim" id="sim" aria-labelledby="simTitle">
+          <div class="sim__head">
+            <p class="mono sim__kicker">Arena, in miniature</p>
+            <h3 id="simTitle" class="sim__title">Why the queue pop has to be atomic.</h3>
+            <p class="sim__lede">Three replicas pull matches from one Redis list. Arena pops two players in a single Lua script, so no one is matched twice. Switch to a plain read-then-delete and watch the race appear.</p>
+          </div>
+          <div class="sim__ctl">
+            <div class="seg" role="group" aria-label="Pop strategy">
+              <button type="button" class="seg__b" data-mode="atomic" aria-pressed="true">Atomic pop (Lua)</button>
+              <button type="button" class="seg__b" data-mode="naive" aria-pressed="false">Read, then delete</button>
+            </div>
+            <div class="sim__btns">
+              <button type="button" class="btn btn--sm" id="simAdd">Add player</button>
+              <button type="button" class="btn btn--sm" id="simBurst">Burst ×6</button>
+            </div>
+          </div>
+          <div class="sim__board">
+            <div class="sim__col">
+              <h4 class="mono">Queue <span id="simQN">0</span></h4>
+              <div class="q" id="simQueue"></div>
+            </div>
+            <div class="sim__col">
+              <h4 class="mono">Replicas</h4>
+              <div class="reps" id="simReps"></div>
+            </div>
+            <div class="sim__col">
+              <h4 class="mono">Matches</h4>
+              <ol class="log" id="simLog"></ol>
+            </div>
+          </div>
+          <figcaption class="sim__tally mono">
+            <span>matched <b id="simM">0</b></span>
+            <span class="sim__bad">double-matched <b id="simD">0</b></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="skills">
+      <h2 class="sec__label mono">Skills</h2>
+      <div class="sec__body reveal"><dl class="skills" id="skillGrid"></dl></div>
+    </section>
+
+    <section class="sec wrap" id="education">
+      <h2 class="sec__label mono">Education &amp; leadership</h2>
+      <div class="sec__body reveal">
+        <div class="edu">
+          <div id="eduCard"></div>
+          <ul class="lead" id="leadGrid"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <p class="mono contact__kicker">Contact</p>
+      <div class="reveal">
+        <h2 class="contact__title" id="ctaText"></h2>
+        <p class="contact__note" id="ctaNote"></p>
+        <p class="contact__mail"><a id="mailBtn"></a></p>
+        <p class="contact__links mono">
+          <button class="txt-btn" id="copyBtn" type="button">Copy address</button>
+          <a id="linkedinBtn" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a id="githubBtn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap mono">
+    <span id="footText"></span>
+    <a href="#top">Top ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:2rem;text-align:center">This portfolio needs JavaScript. Reach me at jayakuleen@gmail.com.</p></noscript>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
